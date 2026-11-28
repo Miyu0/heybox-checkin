@@ -1,0 +1,49 @@
+name: 小黑盒每日签到
+
+on:
+  schedule:
+    # 16:00 UTC = 北京时间次日 00:00
+    - cron: "0 16 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heybox-sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - name: 执行签到
+        id: sign
+        env:
+          heybox_ck: ${{ secrets.HEYBOX_CK }}
+        run: |
+          set -o pipefail
+          node heybox_sign.js 2>&1 | tee sign.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: 结果摘要
+        if: always()
+        run: |
+          {
+            echo "## 小黑盒签到结果"
+            echo '```'
+            grep -v -i "cookie\\|pkey\\|x_xhh_tokenid" sign.log | tail -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 登录态检查
+        if: always()
+        run: |
+          if grep -qi "relogin\\|登录态失效\\|无法从pkey解析" sign.log; then
+            echo "::error::小黑盒登录态已失效,请重新抓包更新 Secret HEYBOX_CK"
+            exit 1
+          fi
