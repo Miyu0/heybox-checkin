@@ -2,8 +2,9 @@ name: 小黑盒每日签到
 
 on:
   schedule:
-    # 16:00 UTC = 北京时间次日 00:00
+    # 北京时间 00:00 主执行、12:00 备用（UTC 16:00 / 04:00）
     - cron: "0 16 * * *"
+    - cron: "0 4 * * *"
   workflow_dispatch: {}
 
 permissions:
