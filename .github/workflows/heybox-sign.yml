@@ -2,30 +2,54 @@ name: 小黑盒每日签到
 
 on:
   schedule:
-    # 北京时间每天 00:00 起每 2 小时触发一次（00:00、02:00 … 22:00），直接使用时区 Asia/Shanghai
-    - cron: "0 0 * * *"
+    # 北京时间 00:00-23:00 每小时触发一次；分钟随机错开且避开整点和刻钟，降低 GitHub 调度延迟或丢弃概率
+    - cron: "08 0 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 2 * * *"
+    - cron: "10 1 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 4 * * *"
+    - cron: "17 2 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 6 * * *"
+    - cron: "05 3 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 8 * * *"
+    - cron: "06 4 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 10 * * *"
+    - cron: "02 5 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 12 * * *"
+    - cron: "11 6 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 14 * * *"
+    - cron: "05 7 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 16 * * *"
+    - cron: "13 8 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 18 * * *"
+    - cron: "07 9 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 20 * * *"
+    - cron: "10 10 * * *"
       timezone: Asia/Shanghai
-    - cron: "0 22 * * *"
+    - cron: "17 11 * * *"
+      timezone: Asia/Shanghai
+    - cron: "14 12 * * *"
+      timezone: Asia/Shanghai
+    - cron: "02 13 * * *"
+      timezone: Asia/Shanghai
+    - cron: "02 14 * * *"
+      timezone: Asia/Shanghai
+    - cron: "19 15 * * *"
+      timezone: Asia/Shanghai
+    - cron: "12 16 * * *"
+      timezone: Asia/Shanghai
+    - cron: "06 17 * * *"
+      timezone: Asia/Shanghai
+    - cron: "11 18 * * *"
+      timezone: Asia/Shanghai
+    - cron: "02 19 * * *"
+      timezone: Asia/Shanghai
+    - cron: "02 20 * * *"
+      timezone: Asia/Shanghai
+    - cron: "10 21 * * *"
+      timezone: Asia/Shanghai
+    - cron: "13 22 * * *"
+      timezone: Asia/Shanghai
+    - cron: "06 23 * * *"
       timezone: Asia/Shanghai
   workflow_dispatch: {}
 
